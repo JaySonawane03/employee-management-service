@@ -1,0 +1,31 @@
+package com.newgen.employeemanagement.config;
+
+import com.newgen.employeemanagement.model.Employee;
+import com.newgen.employeemanagement.model.Payable;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+
+import java.util.Comparator;
+
+@Configuration
+public class EmsConfig {
+
+    @Bean
+    @Primary
+    public Comparator<Employee> byId(){
+        return Comparator.naturalOrder();
+    }
+
+    @Bean
+    public Comparator<Employee> byName(){
+        return Comparator.comparing(Employee::getName, String.CASE_INSENSITIVE_ORDER);
+    }
+
+    @Bean
+    public Comparator<Employee> byPayHighestFirst(){
+        return Comparator.comparing(Payable::calculateMonthlySalary, Comparator.reverseOrder());
+    }
+
+
+}
