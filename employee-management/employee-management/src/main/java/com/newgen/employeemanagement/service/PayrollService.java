@@ -15,13 +15,15 @@ import java.util.stream.Collectors;
 public class PayrollService {
 
     private final EmployeeDAO employeeDAO;
+    private final PayrollReport payrollReport;
 
     @Value("${ems.payroll.top-earners}")
     private int topEarners;
 
     @Autowired
-    public PayrollService(EmployeeDAO employeeDAO) {
+    public PayrollService(EmployeeDAO employeeDAO,  PayrollReport payrollReport) {
         this.employeeDAO = employeeDAO;
+        this.payrollReport = payrollReport;
     }
 
     @PostConstruct
@@ -44,7 +46,7 @@ public class PayrollService {
     }
 
     public List<Payslip> getPayslips() {
-        PayrollReport report = new PayrollReport(employeeDAO.findAll());
-        return report.getPayslips();
+//        PayrollReport report = new PayrollReport(employeeDAO.findAll());
+        return payrollReport.getPayslips();
     }
 }

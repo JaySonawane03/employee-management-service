@@ -12,7 +12,7 @@ public class Manager extends Employee implements Promotable {
     protected Manager() {
     }
 
-    @Column(name = "team_size")
+    @Column(name = "team_zsize")
     private Integer teamSize;
 
     public Manager(String name, Department department, Double baseSalary, LocalDate hireDate,
