@@ -1,10 +1,8 @@
 package com.newgen.employeemanagement.config;
 
-import com.newgen.employeemanagement.dao.EmployeeDAO;
+import com.newgen.employeemanagement.dao.EmployeeRepository;
 import com.newgen.employeemanagement.model.Employee;
 import com.newgen.employeemanagement.model.Payable;
-import com.newgen.employeemanagement.service.PayrollService;
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +15,7 @@ import java.util.Comparator;
 public class EmsConfig {
 
     @Autowired
-    private EmployeeDAO employeeDAO;
+    private EmployeeRepository employeeRepository;
 
     @Bean
     @Primary
@@ -37,7 +35,7 @@ public class EmsConfig {
 
     @Bean
     public Collection<? extends Employee> employees(){
-        return employeeDAO.findAll();
+        return employeeRepository.findAll();
     }
 
 }

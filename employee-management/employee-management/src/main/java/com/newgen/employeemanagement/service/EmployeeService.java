@@ -1,37 +1,19 @@
 package com.newgen.employeemanagement.service;
 
-import com.newgen.employeemanagement.dao.EmployeeDAO;
 import com.newgen.employeemanagement.model.Employee;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
-public class EmployeeService{
+public interface EmployeeService {
 
-    private static final Logger log = LogManager.getLogger(EmployeeService.class);
-    @Autowired
-    private EmployeeDAO employeeDAO;
+    List<Employee> findAll();
 
-    public Employee save(Employee employee) {
-        return employeeDAO.save(employee);
-    }
+    Employee findById(Integer id);
 
-    public List<Employee> findAll(){
-        return employeeDAO.findAll();
-    }
+    Employee save(Employee employee);
 
-    public void update(Employee employee) {
-        var updatedEmployee = employeeDAO.save(employee);
-        log.info("Updated employee with id:{}",updatedEmployee.getId());
-    }
+    void deleteById(Integer id);
 
-    public void delete(Integer id) {
-        employeeDAO.deleteById(id);
-        log.info("Deleted employee with id:{}",id);
-    }
+    void deleteAll();
 
 }
